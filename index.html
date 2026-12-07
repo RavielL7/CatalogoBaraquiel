@@ -14,15 +14,16 @@
     <link rel="preload" href="assets/fonts/arial-rounded-mt-bold.ttf?v=textura-1" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/fonts/dejavu-sans.ttf?v=concept-1" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/fonts/dejavu-sans-bold.ttf?v=concept-1" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="assets/images/perguntas.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="assets/images/perguntas.webp" as="image" type="image/webp">
     <link rel="preload" href="assets/images/negativo.jpg" as="image" type="image/jpeg">
     <link rel="preload" href="assets/images/afrodite.jpg" as="image" type="image/jpeg">
     <link rel="preload" href="assets/images/pets.jpg" as="image" type="image/jpeg">
     <link rel="preload" href="assets/images/escolha.jpg" as="image" type="image/jpeg">
+    <link rel="preload" href="assets/images/pacote-anual.webp" as="image" type="image/webp">
     <link rel="preload" href="assets/images/paper-texture.png" as="image" type="image/png">
-    <link rel="stylesheet" href="css/style.css?v=paper-texture-1">
-    <script src="js/config.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=banner-mobile-4">
+    <script src="js/config.js?v=banner-mobile-4" defer></script>
+    <script src="js/app.js?v=banner-mobile-4" defer></script>
 </head>
 
 <body>
@@ -125,6 +126,15 @@
             <div>♠</div>
         </div>
 
+        <section class="destaques-populares secao" id="destaques" aria-labelledby="featured-title">
+            <div class="cabecalho-secao revelar">
+                <div>
+                    <h2 id="featured-title">Destaques / Populares</h2>
+                </div>
+            </div>
+            <div id="featured-products"></div>
+        </section>
+
         <section class="catalogo secao" id="catalogue" aria-labelledby="catalog-title">
             <div class="cabecalho-secao revelar">
                 <div>
@@ -136,7 +146,7 @@
             <noscript>
                 <div class="sem-javascript">
                     <p>Ative o JavaScript para abrir os detalhes interativos ou consulte as artes:</p>
-                    <a href="assets/images/perguntas.jpg">Perguntas e conselhos</a>
+                    <a href="assets/images/perguntas.webp">Perguntas e conselhos</a>
                     <a href="assets/images/negativo.jpg">Pacote do negativo</a>
                     <a href="assets/images/afrodite.jpg">Templo da Afrodite</a>
                     <a href="assets/images/pets.jpg">Pacote para pets</a>
@@ -379,7 +389,7 @@
             <button class="botao-fechar" type="button" data-close aria-label="Fechar detalhes">×</button>
         </div>
         <div class="corpo-janela-produto">
-            <img id="product-image" src="assets/images/perguntas.jpg" alt="" width="517" height="690">
+            <img id="product-image" src="assets/images/perguntas.webp" alt="" width="1536" height="2048">
             <div class="texto-janela-produto">
                 <strong class="preco-janela" id="product-price"></strong>
                 <ul class="detalhes-produto" id="product-description"></ul>

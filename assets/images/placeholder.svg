@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-labelledby="title description">
+  <title id="title">Imagem indisponível</title>
+  <desc id="description">Espaço reservado para a arte da tiragem.</desc>
+  <rect width="900" height="1200" fill="#17271c"/>
+  <path d="M0 0 900 1200M900 0 0 1200" stroke="#27482b" stroke-width="2"/>
+  <rect x="92" y="430" width="716" height="340" fill="#0f1a14" stroke="#366633" stroke-width="4"/>
+  <text x="450" y="570" fill="#7bc376" font-family="Arial, sans-serif" font-size="44" font-weight="700" text-anchor="middle">BARAQUIEL</text>
+  <text x="450" y="640" fill="#a7b4ab" font-family="Arial, sans-serif" font-size="28" text-anchor="middle">ARTE INDISPONÍVEL</text>
+</svg>

@@ -83,7 +83,7 @@ body::before {
   pointer-events: none;
   background-image: url("../assets/images/paper-texture.png");
   background-position: top center;
-  background-repeat: repeat-y-x;
+  background-repeat: repeat;
   background-size: 70% auto;
   opacity: .34;
   mix-blend-mode: color-burn
@@ -783,6 +783,298 @@ h2 {
   padding: 16px;
   display: grid;
   gap: 8px
+}
+
+/* Destaque / popular: o mesmo produto e modal do catálogo em formato de banner. */
+.destaques-populares {
+  padding-bottom: 16px
+}
+
+.cartao-destaque-popular {
+  position: relative
+}
+
+.abrir-destaque-popular {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, .8fr);
+  width: 100%;
+  overflow: hidden;
+  color: var(--mint);
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .24);
+  transition: transform 220ms var(--ease), border-color 220ms ease, box-shadow 220ms ease
+}
+
+.imagem-destaque-popular {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface-2)
+}
+
+.imagem-destaque-popular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset -28px 0 45px -34px rgba(0, 0, 0, .9)
+}
+
+.imagem-destaque-popular img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1500/959;
+  object-fit: cover;
+  transition: transform 700ms var(--ease), filter 300ms ease
+}
+
+.selo-destaque-popular {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: var(--green);
+  border: 1px solid var(--green-hi);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase
+}
+
+.conteudo-destaque-popular {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(26px, 4vw, 48px);
+  background:
+    linear-gradient(145deg, rgba(54, 102, 51, .19), transparent 55%),
+    var(--surface)
+}
+
+.conteudo-destaque-popular::before {
+  content: "✦";
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  color: var(--forest);
+  font-size: 42px;
+  line-height: 1
+}
+
+.etiqueta-destaque-popular {
+  margin-bottom: 9px;
+  color: var(--leaf);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase
+}
+
+.titulo-destaque-popular {
+  max-width: 9ch;
+  font: 900 clamp(32px, 4vw, 52px)/.95 "Arial Rounded MT Bold", Arial, sans-serif;
+  letter-spacing: -.02em;
+  -webkit-text-stroke: .7px currentColor;
+  paint-order: stroke fill
+}
+
+.chamada-destaque-popular {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55
+}
+
+.rodape-destaque-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line)
+}
+
+.rodape-destaque-popular strong {
+  color: var(--leaf);
+  font: 900 clamp(23px, 3vw, 32px)/1 "Arial Rounded MT Bold", Arial, sans-serif
+}
+
+.acao-destaque-popular {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  color: var(--ink);
+  background: var(--green);
+  font-size: 13px;
+  font-weight: 800
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .abrir-destaque-popular:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .36), 0 0 0 1px var(--glow)
+  }
+
+  .abrir-destaque-popular:hover .imagem-destaque-popular img {
+    transform: scale(1.025);
+    filter: saturate(1.05)
+  }
+
+  .abrir-destaque-popular:hover .acao-destaque-popular {
+    background: var(--green-hi)
+  }
+}
+
+@media (max-width:820px) {
+  .destaques-populares {
+    width: 100%;
+    padding-inline: 0;
+    padding-bottom: 0;
+    overflow: hidden
+  }
+
+  .destaques-populares .cabecalho-secao {
+    width: var(--page);
+    margin-inline: auto
+  }
+
+  #featured-title {
+    max-width: 100%;
+    font-size: clamp(28px, 8.2vw, 38px);
+    line-height: 1.05;
+    overflow-wrap: anywhere
+  }
+
+  #featured-products {
+    position: static;
+    width: 100%;
+    margin: 0
+  }
+
+  .cartao-destaque-popular,
+  .cartao-destaque-popular.revelar,
+  .cartao-destaque-popular.revelar.esta-visivel {
+    width: 100%;
+    filter: none;
+    transform: none
+  }
+
+  .abrir-destaque-popular {
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none
+  }
+
+  .imagem-destaque-popular {
+    width: 100%
+  }
+
+  .imagem-destaque-popular::after {
+    display: none
+  }
+
+  .imagem-destaque-popular img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center center
+  }
+
+  .conteudo-destaque-popular {
+    padding: 0;
+    background: var(--surface)
+  }
+
+  .conteudo-destaque-popular::before,
+  .etiqueta-destaque-popular,
+  .titulo-destaque-popular {
+    display: none
+  }
+
+  .chamada-destaque-popular {
+    display: none
+  }
+
+  .rodape-destaque-popular {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-top: 0
+  }
+
+  .rodape-destaque-popular strong {
+    display: none
+  }
+
+  .acao-destaque-popular {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    font-size: 15px
+  }
+
+  .destaques-populares + .catalogo {
+    padding-top: 30px
+  }
+}
+
+@media (max-width:520px) {
+  .destaques-populares {
+    padding-bottom: 0
+  }
+
+  .conteudo-destaque-popular {
+    padding: 0
+  }
+
+  .conteudo-destaque-popular::before {
+    top: 12px;
+    right: 14px;
+    font-size: 30px
+  }
+
+  .titulo-destaque-popular {
+    font-size: clamp(27px, 9vw, 38px)
+  }
+
+  .chamada-destaque-popular {
+    max-width: 32ch;
+    font-size: 12px
+  }
+
+  .rodape-destaque-popular {
+    margin: 0;
+    padding: 0
+  }
+
+  .rodape-destaque-popular strong {
+    font-size: 24px
+  }
+
+  .acao-destaque-popular {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 14px
+  }
 }
 
 /* Perguntas avulsas */
@@ -2304,4 +2596,24 @@ h2,
 .cartao-produto .preco-produto,
 .janela-produto .preco-janela {
   -webkit-text-stroke-width: .7px
+}
+
+/* A arte do pacote anual é horizontal; no modal ela aparece inteira, sem corte. */
+.janela-produto.produto-horizontal {
+  width: min(94vw, 1080px)
+}
+
+.janela-produto.produto-horizontal #product-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1500/959;
+  object-fit: contain;
+  background: var(--surface-2)
+}
+
+@media (min-width:700px) {
+  .janela-produto.produto-horizontal .corpo-janela-produto {
+    grid-template-columns: minmax(430px, 1.45fr) minmax(280px, .75fr);
+    align-items: start
+  }
 }

@@ -25,6 +25,7 @@
     const infoDialog = $("#info-dialog");
     const searchDialog = $("#search-dialog");
     const productGrid = $("#product-grid");
+    const featuredProducts = $("#featured-products");
     const mobileNavigation = $("#mobile-navigation");
     const menuToggle = $(".alternador-menu");
     const siteHeader = $(".cabecalho-site");
@@ -37,7 +38,8 @@
         : product.imagem;
 
     function renderProducts() {
-        productGrid.innerHTML = config.produtos.map((product, index) => `
+        const catalogueProducts = config.produtos.filter(product => !product.destaque);
+        productGrid.innerHTML = catalogueProducts.map((product, index) => `
             <article class="cartao-produto revelar">
                 <button class="abrir-produto" type="button" data-product="${escapeHtml(product.id)}"
                     aria-haspopup="dialog" aria-label="Ver ${escapeHtml(product.titulo)} — ${escapeHtml(product.preco)}">
@@ -68,6 +70,36 @@
         });
     }
 
+    function renderFeaturedProducts() {
+        const products = config.produtos.filter(product => product.destaque);
+        featuredProducts.innerHTML = products.map((product, index) => `
+            <article class="cartao-destaque-popular revelar">
+                <button class="abrir-destaque-popular" type="button" data-product="${escapeHtml(product.id)}"
+                    aria-haspopup="dialog" aria-label="Ver ${escapeHtml(product.titulo)} — ${escapeHtml(product.preco)}">
+                    <span class="imagem-destaque-popular">
+                        <img src="${escapeHtml(safeUrl(productArt(product)))}" alt="" width="1500" height="959"
+                            loading="eager" decoding="async" fetchpriority="high">
+                    </span>
+                    <span class="conteudo-destaque-popular">
+                        <span class="etiqueta-destaque-popular">Leitura especial</span>
+                        <span class="titulo-destaque-popular">${escapeHtml(product.titulo)}</span>
+                        <span class="chamada-destaque-popular">${escapeHtml(product.chamada || product.descricao)}</span>
+                        <span class="rodape-destaque-popular">
+                            <strong>${escapeHtml(product.preco)}</strong>
+                            <span class="acao-destaque-popular">Ver detalhes <span aria-hidden="true">↗</span></span>
+                        </span>
+                    </span>
+                </button>
+            </article>
+        `).join("");
+
+        $$(".imagem-destaque-popular img").forEach(image => {
+            image.addEventListener("error", () => {
+                image.src = "assets/images/placeholder.svg";
+            }, { once: true });
+        });
+    }
+
     function openDialog(dialog, focusSelector = "[data-close]") {
         if (!dialog || dialog.open) return;
         previousFocus = document.activeElement;
@@ -86,6 +118,8 @@
     function openProduct(productId) {
         const product = config.produtos.find(item => item.id === productId);
         if (!product) return;
+
+        productDialog.classList.toggle("produto-horizontal", product.formato === "horizontal");
 
         $("#product-title").textContent = product.titulo;
         $("#product-price").textContent = product.preco;
@@ -161,6 +195,11 @@
     });
 
     productGrid.addEventListener("click", event => {
+        const trigger = event.target.closest("[data-product]");
+        if (trigger) openProduct(trigger.dataset.product);
+    });
+
+    featuredProducts.addEventListener("click", event => {
         const trigger = event.target.closest("[data-product]");
         if (trigger) openProduct(trigger.dataset.product);
     });
@@ -385,11 +424,12 @@
         });
     }
 
+    renderFeaturedProducts();
     renderProducts();
 
     // Onda de clique a partir do ponto tocado.
     document.addEventListener("pointerdown", event => {
-        const target = event.target.closest(".botao-acao, .botao-pilula, .pilula-pequena, .botoes-escolha button, .link-rede, .resultado-busca, .botao-fechar, .navegacao-mobile a, .navegacao-mobile button, .navegacao-desktop a, .rodape a, .rodape button, .lista-duvidas summary, .abrir-produto");
+        const target = event.target.closest(".botao-acao, .botao-pilula, .pilula-pequena, .botoes-escolha button, .link-rede, .resultado-busca, .botao-fechar, .navegacao-mobile a, .navegacao-mobile button, .navegacao-desktop a, .rodape a, .rodape button, .lista-duvidas summary, .abrir-produto, .abrir-destaque-popular");
         if (!target || reducedMotionQuery.matches) return;
         const box = target.getBoundingClientRect();
         const size = Math.max(box.width, box.height) * 2;
